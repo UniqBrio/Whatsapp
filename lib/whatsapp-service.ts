@@ -18,19 +18,12 @@ export function initializeWhatsAppService(cfg: WhatsAppServiceConfig) {
 
 function getConfig(): WhatsAppServiceConfig {
   if (!config) {
-    // TEMPORARY: Using shorter known-working token format
-    const phoneNumberId = "874157025789760"
-    // Breaking token into parts to avoid any copy-paste encoding issues
-    const part1 = "EAAUEofuUbjABQWjjeURyj7ZB57GQnt14gRPaRXZAZAN3S3nBzlgv4MpgzoIa4TsiLkNDZB0JksUA7xYeyZAHI68ZBov9uhcWM2suJgIpGn1eMC8On86WZA9EF1CxayAqO5SHWGuLm9Nu4Ohmd5rDZBYb09kL1asuvJUpZA5IJCyddZA7JZBEZ"
-    const part2 = "AZCEf208HDy46qSjHXEOH73VUilWJybKYlZBDxT8MzDWlnCdjnzrJSGm373kktaL7zygFZA9UB3ZCoJ38lZAAkIYGxGXbdmGBzT21V7XY4UjawZDZD"
-    const accessToken = part1 + part2
-    const businessAccountId = "1436327401829005"
-    
-    console.log("[DEBUG] Token parts: p1=" + part1.length + " p2=" + part2.length + " total=" + accessToken.length);
-    console.log("[DEBUG] Expected: 278 chars");
+    const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID
+    const accessToken = process.env.WHATSAPP_ACCESS_TOKEN
+    const businessAccountId = process.env.WHATSAPP_BUSINESS_ACCOUNT_ID
     
     if (!phoneNumberId || !accessToken || !businessAccountId) {
-      throw new Error("WhatsApp service not initialized. Missing configuration")
+      throw new Error("WhatsApp service not initialized. Missing environment variables: WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_ACCESS_TOKEN, WHATSAPP_BUSINESS_ACCOUNT_ID")
     }
     
     config = {

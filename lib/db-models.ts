@@ -149,7 +149,8 @@ const SessionSchema = new Schema<ISession>(
 // Attendance Schema
 export interface IAttendance extends Document {
   studentId: string;
-  sessionId: string;
+  sessionId?: string;
+  date: string;
   status: "present" | "absent" | "late" | "excused";
   markedAt?: Date;
   createdAt: Date;
@@ -159,7 +160,8 @@ export interface IAttendance extends Document {
 const AttendanceSchema = new Schema<IAttendance>(
   {
     studentId: { type: String, required: true, ref: "Student" },
-    sessionId: { type: String, required: true, ref: "Session" },
+    sessionId: { type: String, ref: "Session" },
+    date: { type: String, required: true },
     status: {
       type: String,
       enum: ["present", "absent", "late", "excused"],
@@ -170,7 +172,7 @@ const AttendanceSchema = new Schema<IAttendance>(
   { timestamps: true }
 );
 
-AttendanceSchema.index({ studentId: 1, sessionId: 1 }, { unique: true });
+AttendanceSchema.index({ studentId: 1, date: 1 }, { unique: true });
 
 // Payment Schema
 export interface IPayment extends Document {

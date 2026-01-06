@@ -57,7 +57,12 @@ export async function POST(request: NextRequest) {
     const operations = records.map((record) => ({
       updateOne: {
         filter: { studentId: record.studentId, date: record.date },
-        update: { $set: { status: record.status } },
+        update: { 
+          $set: { 
+            status: record.status,
+            markedAt: new Date()
+          } 
+        },
         upsert: true,
       },
     }))

@@ -3,10 +3,11 @@ import dbConnect from "@/lib/mongodb"
 import { Student } from "@/lib/db-models"
 
 // GET a single student by ID
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(request: NextRequest, context: { params: Promise<{ id: string }> }) {
   try {
     await dbConnect()
-    const student = await Student.findById(params.id)
+    const { id } = await context.params
+    const student = await Student.findById(id)
 
     if (!student) {
       return NextResponse.json({ success: false, error: "Student not found" }, { status: 404 })
@@ -20,12 +21,13 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
 }
 
 // PUT - Update a student
-export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(request: NextRequest, context: { params: Promise<{ id: string }> }) {
   try {
     await dbConnect()
+    const { id } = await context.params
     const body = await request.json()
 
-    const student = await Student.findByIdAndUpdate(params.id, body, {
+    const student = await Student.findByIdAndUpdate(id, body, {
       new: true,
       runValidators: true,
     })
@@ -42,10 +44,11 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
 }
 
 // DELETE a student
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, context: { params: Promise<{ id: string }> }) {
   try {
     await dbConnect()
-    const student = await Student.findByIdAndDelete(params.id)
+    const { id } = await context.params
+    const student = await Student.findByIdAndDelete(id)
 
     if (!student) {
       return NextResponse.json({ success: false, error: "Student not found" }, { status: 404 })
